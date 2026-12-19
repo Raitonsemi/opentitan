@@ -81,7 +81,13 @@ endif
 GUI_SCOPE ?= TOP.$(TOP).u_prim_sync_reqack_data
 GUI_FST   := $(VW)/gui/waves.fst
 RTLMAP    := $(VW)/gui/default-verilator/V$(TOP)__rtlmap.json
-GUI_CMD    = vupf-studio $(GUI_FST) --map $(RTLMAP) --src-root $(REPO) --port $(PORT) \
+# FuseSoC runs Verilator in the build directory, so the source paths in the
+# driver map are relative to it (../../../../../../rtl/...): that directory is
+# a source root too. An explicit --src-root replaces vupf-studio's default
+# (the map's srcdir), so both are given; without it the source pane and the
+# trace show no source text.
+GUI_SRC    = --src-root $(REPO) --src-root $(VW)/gui/default-verilator
+GUI_CMD    = vupf-studio $(GUI_FST) --map $(RTLMAP) $(GUI_SRC) --port $(PORT) \
              --show-scope $(GUI_SCOPE) --sim fork --sim-bin $(VW)/gui/default-verilator/V$(TOP) \
              --sim-arg +waves=$(GUI_FST)
 
