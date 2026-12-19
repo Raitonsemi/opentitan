@@ -5,6 +5,8 @@
 #include <functional>
 #include <iostream>
 #include <signal.h>
+#include <string>
+#include <vector>
 
 #include "Vprim_sync_reqack_tb.h"
 #include "sim_ctrl_extension.h"
@@ -54,8 +56,23 @@ int main(int argc, char **argv) {
             << "============================================" << std::endl
             << std::endl;
 
+  // Wave dump hook of the Makefile flow in this directory: the plusarg
+  // +waves=<file> is the same as SimCtrl's --trace=<file>. Without the
+  // plusarg the arguments are passed on unchanged.
+  std::vector<std::string> args(argv, argv + argc);
+  for (auto &arg : args) {
+    if (arg.rfind("+waves=", 0) == 0) {
+      arg = "--trace=" + arg.substr(7);
+    }
+  }
+  std::vector<char *> args_c;
+  for (auto &arg : args) {
+    args_c.push_back(&arg[0]);
+  }
+  args_c.push_back(nullptr);
+
   // Get pass / fail from Verilator
-  ret_code = simctrl.Exec(argc, argv).first;
+  ret_code = simctrl.Exec(argc, args_c.data()).first;
 
   return ret_code;
 }

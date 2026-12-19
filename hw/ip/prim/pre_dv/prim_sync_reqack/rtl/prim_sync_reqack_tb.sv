@@ -56,6 +56,10 @@ module prim_sync_reqack_tb (
   logic src_ack, dst_ack;
   logic rst_done;
 
+  // Handshake counters (declared before their first use as DUT data input)
+  logic [WidthTrans-1:0] src_count_d, src_count_q;
+  logic [WidthTrans-1:0] dst_count_d, dst_count_q;
+
   // Instantiate DUT
   logic [WidthTrans-1:0] in_data, out_data, unused_out_data;
   assign in_data = DataSrc2Dst ? src_count_q : dst_count_q;
@@ -143,8 +147,6 @@ module prim_sync_reqack_tb (
   end
 
   // Count handshakes on both sides
-  logic [WidthTrans-1:0] src_count_d, src_count_q;
-  logic [WidthTrans-1:0] dst_count_d, dst_count_q;
   assign src_count_d = (src_req && src_ack) ? src_count_q + 1'b1 : src_count_q;
   always_ff @(posedge clk_src or negedge rst_slow_n) begin : reg_src_count
     if (!rst_slow_n) begin

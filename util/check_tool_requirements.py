@@ -212,7 +212,11 @@ class VerilatorToolReq(ToolReq):
             raise RuntimeError('Unable to call Verilator to check version: {}'
                                .format(err)) from None
 
-        return version_str.stdout.split(' ')[1].strip()
+        version = version_str.stdout.split(' ')[1].strip()
+        # Vendor / fork builds append a suffix to the version number (e.g.
+        # "5.055-upf"); compare on the numeric part only.
+        m = re.match(r'\d+(\.\d+)*', version)
+        return m.group(0) if m else version
 
 
 class VeribleToolReq(ToolReq):

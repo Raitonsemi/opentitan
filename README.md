@@ -35,3 +35,15 @@ for guidelines on how to contribute code to this repository.
 
 Unless otherwise noted, everything in this repository is covered by the Apache
 License, Version 2.0 (see [LICENSE](https://github.com/lowRISC/opentitan/blob/master/LICENSE) for full text).
+
+## Waves / vupf-studio (Raiton)
+
+One Verilator testbench has the `GUI_DUMP` / `WAVES` / `make gui` knobs of the other Raiton design repos: the REQ/ACK synchronizer testbench in [`hw/ip/prim/pre_dv/prim_sync_reqack`](hw/ip/prim/pre_dv/prim_sync_reqack/README.md).
+
+```sh
+cd hw/ip/prim/pre_dv/prim_sync_reqack
+make GUI_DUMP=1     # run the test on Verilator, write work/verilator/gui/waves.fst + RTL driver map
+make gui            # open that dump in vupf-studio
+```
+
+It needs `fusesoc` as pinned in `python-requirements.txt` (`make FUSESOC=/path/to/venv/bin/fusesoc ...`).
